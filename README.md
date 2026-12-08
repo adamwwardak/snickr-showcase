@@ -6,7 +6,7 @@ Snickr puts workspaces, channels, messages, and shared files in one web app. It 
 
 My teammate and I designed the relational schema and the backend architecture together, starting from the ER diagram in our report. On top of that shared design, I redesigned the application shell and chat UI, built the direct-message starter, refined the media and OCR workflows, and improved cross-platform setup and timestamp handling. The team built the surrounding collaboration system, including authentication, workspace administration, invitations, messages, and search.
 
-**Core stack** · Python, Flask, Jinja, JavaScript, CSS, PostgreSQL, psycopg2, Tesseract OCR
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white) ![Flask](https://img.shields.io/badge/Flask-000000?style=flat&logo=flask&logoColor=white) ![Jinja](https://img.shields.io/badge/Jinja-B41717?style=flat&logo=jinja&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-323330?style=flat&logo=javascript&logoColor=white) ![CSS](https://img.shields.io/badge/CSS-663399?style=flat&logo=css&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white) ![psycopg2](https://img.shields.io/badge/psycopg2-4169E1?style=flat) ![Tesseract OCR](https://img.shields.io/badge/Tesseract%20OCR-3C3C3C?style=flat)
 
 [System architecture](#system-architecture) · [Tech stack](#tech-stack)
 
