@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Snickr collaboration app case study covering workspace design, search, OCR, and Flask/PostgreSQL architecture.">
+  <title>Snickr | Product and Engineering Case Study</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="masthead">
+    <a class="wordmark" href="#top">Snickr</a>
+    <nav aria-label="Case study">
+      <a href="#contribution">My contribution</a>
+      <a href="#experience">Product walkthrough</a>
+      <a href="#system">Architecture</a>
+      <a href="#stack">Tech stack</a>
+      <a href="https://github.com/adamwwardak/snickr-showcase">GitHub</a>
+    </nav>
+  </header>
+  <main>
+    <section class="opening" aria-labelledby="title">
+      <div>
+        <p class="kicker">Collaboration app · NYU Database Systems team project</p>
+        <h1 id="title">Snickr</h1>
+        <p class="lead">A workspace for conversations, shared files, and the details a team needs to find again.</p>
+      </div>
+      <div class="role">
+        <h2>My contribution</h2>
+        <p>I designed the schema and backend architecture with my teammate. I also redesigned the application and chat interface, built the direct-message starter, refined media and OCR, and improved timestamp handling and setup across platforms.</p>
+      </div>
+    </section>
+
+    <ul class="tags" aria-label="Core technologies">
+      <li>Python</li><li>Flask</li><li>Jinja</li><li>JavaScript</li><li>PostgreSQL</li><li>Tesseract OCR</li>
+    </ul>
+    <figure class="hero">
+      <img src="assets/channel.webp" width="1440" height="860" alt="Snickr channel view with workspace and channel navigation, messages and a composer">
+      <figcaption>The channel view from my redesign, running locally with fictional accounts and messages.</figcaption>
+    </figure>
+
+    <section class="section" id="contribution" aria-labelledby="contribution-title">
+      <div class="intro">
+        <p class="kicker">My contribution</p>
+        <h2 id="contribution-title">Schema, interface, media, and setup</h2>
+        <p>My teammate and I designed the schema and backend architecture together. The team built the Flask blueprints, authentication, invitations, messaging, search, and the first OCR and transcription paths. My individual work changed how the app looks and behaves around that core.</p>
+      </div>
+      <div class="decisions">
+        <article><h3>Schema and backend architecture</h3><p>Designed the ER model and the backend structure built on it together with my teammate, covering membership, invitations, notifications, and media.</p></article>
+        <article><h3>Interface redesign</h3><p>Replaced the dark theme across all 19 templates with a light glass design system, merged two navigation columns into one icon dock, and brought the channel header into the conversation stage.</p></article>
+        <article><h3>Direct-message starter</h3><p>Added a workspace-member search endpoint and sidebar search box. Selecting a member opens the existing direct channel or creates one.</p></article>
+        <article><h3>Media and OCR</h3><p>Added pre-send voice transcription, voice playback, upload status, and an OCR indicator, kept OCR panels stable during polling, and wrote an OCR backfill script.</p></article>
+        <article><h3>Document labels</h3><p>Stored uploads under generated names while showing the sanitized original filename when a document has no caption.</p></article>
+        <article><h3>Timestamps and search</h3><p>Set PostgreSQL sessions to UTC, rendered exact times in the viewer’s timezone, and restored the channel search field under the new navigation.</p></article>
+        <article><h3>Cross-platform setup</h3><p>Moved Whisper and Torch into optional requirements with a runtime availability check, so the core app installs on macOS, native Linux, and WSL.</p></article>
+      </div>
+    </section>
+
+    <section id="experience" class="section" aria-labelledby="experience-title">
+      <div class="intro">
+        <p class="kicker">Product walkthrough</p>
+        <h2 id="experience-title">A conversation with a way back</h2>
+        <p>The workspace and channel hierarchy leaves the center of the page for the discussion. The search field, notification drawer, and composer stay near the work they refer to.</p>
+      </div>
+      <div class="story">
+        <figure><img src="assets/search.webp" width="1007" height="493" alt="Snickr search results showing the source channel and matching message" loading="lazy">
+          <figcaption>Searching across visible channels in a workspace.</figcaption></figure>
+        <article>
+          <h3>Search with conversation context</h3>
+          <p>A bookmarkable query lists messages with their channel names. Selecting one opens the corresponding channel and brings the matching message into view. The search respects the channels the viewer can access.</p>
+        </article>
+      </div>
+      <div class="story">
+        <figure class="media-detail"><img src="assets/ocr.webp" width="362" height="423" alt="Uploaded exhibition checklist and expanded Tesseract OCR text in a Snickr message" loading="lazy">
+          <figcaption>A fictional exhibition checklist with extracted image text.</figcaption></figure>
+        <article>
+          <h3>Attachments that remain readable</h3>
+          <p>Images, documents, and voice memos live alongside text messages. A generated storage name avoids collisions, while documents display the original filename or a caption. The OCR text expands below an image when the viewer wants to read it.</p>
+          <p>Voice transcription runs on request and can reuse a saved transcript. Whisper loads only when needed, so the main messaging and OCR app can run without the model dependencies.</p>
+        </article>
+      </div>
+      <div class="story direct">
+        <figure class="media-detail"><img src="assets/dm-starter.webp" width="260" height="140" alt="Direct-message picker matching a member of the active Snickr workspace" loading="lazy"></figure>
+        <article>
+          <h3>Direct messages within a workspace</h3>
+          <p>The DM starter searches existing workspace members. It opens a direct channel if one already exists, or creates one for the two participants. PostgreSQL enforces the participant limit. Workspace and channel invitations track pending, accepted, and declined states separately from membership.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="system" class="section" aria-labelledby="system-title">
+      <div class="intro">
+        <p class="kicker">System architecture</p>
+        <h2 id="system-title">Application, state, and media</h2>
+        <p>Server-rendered pages share a shell for workspace navigation, account controls, and notifications. Feature-level JavaScript handles input, polling, uploads, and media recording without taking over page rendering.</p>
+      </div>
+      <ol class="flow">
+        <li><strong>Browser</strong><span>Jinja-rendered HTML, CSS, JavaScript, and MediaRecorder</span></li>
+        <li><strong>Application</strong><span>Flask blueprints for accounts, workspaces, messages, invites, and notifications</span></li>
+        <li><strong>State</strong><span>PostgreSQL through a psycopg2 pool, with separate workspace and channel membership</span></li>
+        <li><strong>Media</strong><span>Local files, image text from Tesseract, and optional voice text from Whisper</span></li>
+      </ol>
+      <div class="decisions">
+        <article><h3>Membership and messages</h3><p>Message and upload routes check channel membership. Mentions are stored separately from message content and generate notifications for eligible recipients.</p></article>
+        <article><h3>Time across environments</h3><p>PostgreSQL sessions use UTC. The response normalizes timestamps for the browser, which can render the exact time in the reader’s timezone.</p></article>
+        <article><h3>Account setup</h3><p>Flask sessions, bcrypt passwords, and CSRF protection support sign-in. Flask-Mail handles email verification and password reset links.</p></article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="relational-title">
+      <div class="intro">
+        <p class="kicker">Database design</p>
+        <h2 id="relational-title">Membership, messages, and state changes</h2>
+        <p>My teammate and I started with the ER diagram below and the SQL queries for it. The web implementation added messages with short stable IDs, single-use tokens, media audit records, and typed notifications with JSONB payloads.</p>
+      </div>
+      <figure class="er-figure">
+        <a href="assets/er-diagram.webp" aria-label="Open the full-size ER diagram">
+          <img src="assets/er-diagram.webp" width="1800" height="1620" alt="Snickr entity-relationship diagram with users, workspaces, channels, messages, invitations, notifications, tokens, and media uploads" loading="lazy">
+        </a>
+        <figcaption>The ER diagram from our final report. Weak entities such as channels and invitations have double borders.</figcaption>
+      </figure>
+      <div class="decisions">
+        <article><h3>Membership integrity</h3><p>A channel membership references both the channel and the user’s workspace membership. A workspace membership removal cascades to its channel memberships.</p></article>
+        <article><h3>Message identity</h3><p>Search links, mentions, notifications, and transcription routes share one message ID. Time-ordered indexes serve channel and author queries.</p></article>
+        <article><h3>Database triggers</h3><p>PostgreSQL adds members after invitation acceptance, caps direct channels at two people, and removes a direct channel when a participant leaves.</p></article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="validation-title">
+      <div class="intro">
+        <p class="kicker">Verification</p>
+        <h2 id="validation-title">Checks against a fresh database</h2>
+        <p>Against a fresh PostgreSQL database, I checked signed-in channel access, a bookmarkable search and message jump, refusal of a private channel to a non-member, direct-message reuse, and Tesseract extraction from the checklist image above.</p>
+      </div>
+    </section>
+    <section class="section" id="stack" aria-labelledby="stack-title">
+      <div class="intro"><h2 id="stack-title">Tech stack</h2></div>
+      <ul class="flow">
+        <li><strong>Server</strong><span>Python, Flask, Jinja, Flask-WTF, Flask-Mail</span></li>
+        <li><strong>Browser</strong><span>HTML, CSS, JavaScript, MediaRecorder</span></li>
+        <li><strong>Persistence</strong><span>PostgreSQL, SQL, psycopg2</span></li>
+        <li><strong>Media</strong><span>Tesseract OCR, pytesseract, Pillow, and optional Whisper</span></li>
+      </ul>
+    </section>
+  </main>
+  <footer><span>Snickr case study</span><a href="https://github.com/adamwwardak/snickr-showcase">GitHub write-up and technology table</a></footer>
+</body>
+</html>
